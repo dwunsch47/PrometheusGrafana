@@ -1,0 +1,10 @@
+groups:
+  - name: 'Alerts'
+    rules:
+      - alert: LowMemory
+        expr: (sum(jvm_memory_used_bytes{area="heap"}) / 1000000) > 100
+        keep_firing_for: 5m
+        labels:
+          severity: page
+        annotations:
+          summary: Low memory warning
